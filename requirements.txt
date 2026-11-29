@@ -1,0 +1,6 @@
+Telethon>=1.45,<2
+python-telegram-bot>=22,<23
+python-dotenv>=1,<2
+qrcode[pil]>=8,<9
+openpyxl>=3.1,<4
+aiohttp>=3.10,<4

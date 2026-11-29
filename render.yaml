@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: garant-logistic-bot
+    runtime: python
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    disk:
+      name: garant-logistic-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_DATA_DIR
+        value: /var/data
+      - key: WEBAPP_API_ENABLED
+        value: "1"
+      - key: WEBAPP_ORIGIN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: TG_API_ID
+        sync: false
+      - key: TG_API_HASH
+        sync: false
+      - key: SOURCE_CHANNELS
+        sync: false
+      - key: BOT_ADMIN_IDS
+        sync: false
