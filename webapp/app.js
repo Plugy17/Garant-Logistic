@@ -5,6 +5,7 @@
   const modal = document.getElementById("modal");
   const toastNode = document.getElementById("toast");
   const state = { data: null, page: "home", demo: false, busy: false };
+  const CHART_MAX_HOURS = 18;
 
   const demoDays={};
   const demoHours=[8,0,8,0,7.5,8,0];
@@ -97,7 +98,7 @@
     const todayKey=now.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"});
     const dates=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return d;});
     const total=Number(state.data.attendance.week.worked_minutes||0)+(activeToday?currentMinutes:0);
-    return `<div class="card week"><div class="week-line"><div><span class="eyebrow">За последние 7 дней</span><strong><span data-week-worked>${hours(total)}</span> <em>часов</em></strong></div><span class="live-label"><i class="dot"></i> обновляется</span></div><div class="chart" role="img" aria-label="Отработанные часы по дням">${dates.map(date=>{const key=date.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"});const day=days[key]||{};const value=key===todayKey&&activeToday?currentMinutes/60:Number(day.hours||0);const height=Math.min(100,Math.max(value>0?2:0,(value/10)*100));const dayLabel=new Intl.DateTimeFormat("ru-RU",{weekday:"short",timeZone:"Europe/Kyiv"}).format(date).replace(".","");return `<div class="bar-wrap ${key===todayKey?"today":""}" title="${dayLabel}: ${hours(value*60)} ч"><div class="bar-value" data-bar-value="${key}">${value?`${hours(value*60)} ч`:""}</div><div class="bar-track"><div class="bar-fill ${key===todayKey&&activeToday?"bar-live":""}" data-bar-fill="${key}" style="--height:${height}%"></div></div><small>${dayLabel}</small></div>`}).join("")}</div><div class="chart-caption"><span>0 ч</span><span>Шкала: до 10 ч в день</span></div></div>`;
+    return `<div class="card week"><div class="week-line"><div><span class="eyebrow">За последние 7 дней</span><strong><span data-week-worked>${hours(total)}</span> <em>часов</em></strong></div><span class="live-label"><i class="dot"></i> обновляется</span></div><div class="chart" role="img" aria-label="Отработанные часы по дням">${dates.map(date=>{const key=date.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"});const day=days[key]||{};const value=key===todayKey&&activeToday?currentMinutes/60:Number(day.hours||0);const height=Math.min(100,Math.max(value>0?2:0,(value/CHART_MAX_HOURS)*100));const dayLabel=new Intl.DateTimeFormat("ru-RU",{weekday:"short",timeZone:"Europe/Kyiv"}).format(date).replace(".","");return `<div class="bar-wrap ${key===todayKey?"today":""}" title="${dayLabel}: ${hours(value*60)} ч"><div class="bar-value" data-bar-value="${key}">${value?`${hours(value*60)} ч`:""}</div><div class="bar-track"><div class="bar-fill ${key===todayKey&&activeToday?"bar-live":""}" data-bar-fill="${key}" style="--height:${height}%"></div></div><small>${dayLabel}</small></div>`}).join("")}</div><div class="chart-caption"><span>0 ч</span><span>Шкала: до 18 ч в день</span></div></div>`;
   }
   function liveWorkedMinutes(today,now=new Date()) {
     if (!today?.arrival || today.departure || !["working","on_break"].includes(today.state)) return Number(today?.worked_minutes||0);
@@ -132,7 +133,7 @@
     if(activeToday){
       const fill=document.querySelector(`[data-bar-fill="${todayKey}"]`);
       const value=document.querySelector(`[data-bar-value="${todayKey}"]`);
-      if(fill){fill.style.setProperty("--height",`${Math.min(100,Math.max(2,minutes/6000*100))}%`);fill.classList.add("bar-live");}
+      if(fill){fill.style.setProperty("--height",`${Math.min(100,Math.max(2,minutes/(CHART_MAX_HOURS*60)*100))}%`);fill.classList.add("bar-live");}
       if(value)value.textContent=`${hours(minutes)} ч`;
     }
   }
