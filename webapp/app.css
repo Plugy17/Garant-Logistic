@@ -4,7 +4,6 @@
 
 /* Attendance-first Mini App layout */
 .shell{padding-bottom:calc(24px + var(--safe-bottom))}
-body.telegram-app .shell{padding-top:calc(66px + var(--safe-top))}
 .header{margin-bottom:22px}
 .greeting{margin-bottom:17px}
 .greeting h1{font-size:27px}
@@ -50,6 +49,5 @@ body.telegram-app .shell{padding-top:calc(66px + var(--safe-top))}
 @keyframes live-pulse{50%{opacity:.45;box-shadow:0 0 0 6px #5cddb10a}}
 @keyframes bar-glow{50%{filter:brightness(1.16)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-@media(min-width:600px){body.telegram-app .shell{padding-top:calc(70px + var(--safe-top))}.week{padding:20px}.chart{height:164px}.bar-track{height:114px}}
-@media(min-width:600px){body.telegram-app .shell{padding-top:calc(46px + var(--safe-top))}}
-body.telegram-app .shell{padding-top:calc(43px + var(--safe-top))}
+@media(min-width:600px){.week{padding:20px}.chart{height:164px}.bar-track{height:114px}}
+body.telegram-app .shell{padding-top:calc(58px + var(--safe-top))}
