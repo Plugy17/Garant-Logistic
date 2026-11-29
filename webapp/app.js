@@ -6,10 +6,13 @@
   const toastNode = document.getElementById("toast");
   const state = { data: null, page: "home", demo: false, busy: false };
 
+  const demoDays={};
+  const demoHours=[8,0,8,0,7.5,8,0];
+  for(let i=0;i<7;i++){const date=new Date();date.setDate(date.getDate()-(6-i));const key=date.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"});if(demoHours[i])demoDays[key]={hours:demoHours[i],overtime:0};}
   const demo = {
     registered: true, user_id: 1, name: "Сотрудник", username: "", is_admin: false,
-    attendance: { today: {state:"working",shift:"07",arrival:new Date().toISOString(),departure:null,break_started:null,break_minutes:35,worked_minutes:286,overtime_minutes:0,review_required:false},
-      week: {shifts:4,worked_minutes:1890,overtime_minutes:150,days:{}} },
+    attendance: { today: {state:"not_started",shift:null,arrival:null,departure:null,break_started:null,break_minutes:0,worked_minutes:0,overtime_minutes:0,review_required:false},
+      week: {shifts:4,worked_minutes:1890,overtime_minutes:150,days:demoDays} },
     tasks: [
       {id:184,description:"Перевірити палети в рядах 11–12",priority:"high",due_start_at:null,due_at:null,location:"Сектор B",in_progress:true,blocked:false,completed:false},
       {id:183,description:"Підготувати зону відвантаження до зміни",priority:"normal",due_start_at:null,due_at:null,location:"Док 3",in_progress:false,blocked:false,completed:false}
